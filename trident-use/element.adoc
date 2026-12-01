@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: trident-use/element.html 
-keywords: trident backend, solidfire, netapp hci, drivers, access modes, rwo, rwx, rwp, rwop, file system 
+keywords: trident backend, solidfire, element software, drivers, access modes, rwo, rwx, rwp, rwop, file system 
 summary: Découvrez comment créer et utiliser un back-end Element avec votre installation Trident. 
 ---
-= Configurer un système NetApp HCI ou SolidFire backend
+= Configurer un backend logiciel Element
 :hardbreaks:
 :allow-uri-read: 
 :icons: font
@@ -12,7 +12,7 @@ summary: Découvrez comment créer et utiliser un back-end Element avec votre in
 
 
 [role="lead"]
-Découvrez comment créer et utiliser un back-end Element avec votre installation Trident.
+Découvrez comment créer et utiliser un backend logiciel Element, y compris un cluster SolidFire pris en charge, avec votre installation Trident.
 
 
 
@@ -57,7 +57,7 @@ RWO, RWOP
 Vous aurez besoin des éléments suivants avant de créer un back-end d'élément.
 
 * Système de stockage pris en charge exécutant le logiciel Element.
-* Identifiants de locataire ou administrateur de cluster NetApp HCI/SolidFire pouvant gérer les volumes
+* Identifiants d’un administrateur de cluster SolidFire ou d’un utilisateur locataire pouvant gérer les volumes.
 * Tous vos nœuds workers Kubernetes doivent avoir installé les outils iSCSI appropriés. Reportez-vous à la section link:../trident-use/worker-node-prep.html["informations de préparation du nœud de travail"].
 
 
