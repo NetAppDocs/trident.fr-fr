@@ -9,8 +9,9 @@ entries:
 - title: Mise à niveau ou désinstallation de Trident
   url: "/trident-docker/upgrade-uninstall-docker.html"
 - title: Utilisation de volumes
-  url: "/trident-docker/volumes-docker.html"
   entries:
+  - title: Présentation
+    url: "/trident-docker/volumes-docker.html"
   - title: Options de volume spécifiques au conducteur
     url: "/trident-docker/volume-driver-options.html"
 - title: Collecte des journaux
