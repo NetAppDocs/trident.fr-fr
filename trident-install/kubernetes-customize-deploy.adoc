@@ -76,7 +76,7 @@ Défini sur l'identité de la charge de travail (« Azure.Workload.Identity/clie
 
 
 | `k8sTimeout`  a| 
-Délai d'expiration des opérations Kubernetes, spécifié sous forme d'un nombre entier de secondes.
+Délai d’expiration des opérations Kubernetes, spécifié sous la forme d’un nombre entier de secondes. Saisissez `180` pour 180 secondes ; n’utilisez pas de suffixe de durée tel que `180s`.
 
 
 NOTE: Le `k8sTimeout` le paramètre s'applique uniquement à l'installation de Trident .

@@ -131,11 +131,29 @@ storageClassMapping:
 [[supported-annotations]]
 == Annotations prises en charge
 
-Cette section répertorie les annotations prises en charge pour configurer différents comportements du système. Si une annotation n'est pas explicitement définie par l'utilisateur, le système utilisera la valeur par défaut.
+Cette section répertorie les annotations prises en charge pour configurer différents comportements dans le système. Ajoutez-les sous `metadata.annotations` dans la ressource personnalisée concernée. Si une annotation n'est pas explicitement définie, le système utilise la valeur par défaut.
 
-[cols="1,1,3,1"]
+[cols="1,1,4,2"]
 |===
 | Annotation | Type | Description | Valeur par défaut 
+
+
+| protect.trident.netapp.io/delete-exclusion-list-add | chaîne | Entrées séparées par des virgules `group/Kind` à exclure de ResourceDelete (c’est-à-dire à empêcher de supprimer), en plus des exclusions intégrées. Pour les types de l’API principale, utilisez `Kind` ou `/Kind`. S’applique à `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, `ShutdownSnapshot` et `AppMirrorRelationship`. | Non défini 
+
+
+| protect.trident.netapp.io/delete-exclusion-list-remove | chaîne | Entrées `group/Kind` séparées par des virgules à supprimer de la liste d'exclusion ResourceDelete, permettant la suppression de ces types. Par exemple `route.openshift.io/Route`. Pour les types d'API principaux, utilisez `Kind` ou `/Kind`. S'applique à `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, `ShutdownSnapshot` et `AppMirrorRelationship`. | Non défini 
+
+
+| protect.trident.netapp.io/restore-namespace-annotations-exclusion-add | chaîne | Clés d’annotation de namespace séparées par des virgules à exclure de la copie depuis l’archive lors de la restauration. S’applique à `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` et `AppMirrorRelationship`. | Non défini 
+
+
+| protect.trident.netapp.io/restore-namespace-annotations-exclusion-remove | chaîne | Clés d'annotation de namespace séparées par des virgules à restaurer même si elles seraient autrement exclues. S'applique à `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` et `AppMirrorRelationship`. | Non défini 
+
+
+| protect.trident.netapp.io/restore-skip-all-namespace-annotations | chaîne | Définissez sur `"true"` pour ignorer la copie de toutes les annotations de namespace de l'archive lors de la restauration. S'applique à `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` et `AppMirrorRelationship`. | Non défini 
+
+
+| protect.trident.netapp.io/restore-skip-all-namespace-labels | chaîne | Définissez cette option sur `"true"` pour ignorer la copie de toutes les étiquettes de namespace depuis l’archive lors de la restauration. S’applique à `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` et `AppMirrorRelationship`. | Non défini 
 
 
 | protect.trident.netapp.io/data-mover-timeout-sec | chaîne | Le temps maximal (en secondes) autorisé pour que le fonctionnement du moteur de transfert de données soit bloqué. | "300" 

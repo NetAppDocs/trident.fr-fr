@@ -19,7 +19,7 @@ Trident offre aux utilisateurs de Kubernetes la possibilité d'étendre leurs vo
 [[expand-an-iscsi-volume]]
 == Développez un volume iSCSI
 
-Vous pouvez développer un volume persistant iSCSI à l'aide du mécanisme de provisionnement CSI.
+Vous pouvez étendre une PersistentVolumeClaim (PVC) iSCSI en augmentant la taille de stockage demandée. Kubernetes et le provisionneur CSI étendent alors le volume persistant (PV) lié et son stockage sous-jacent.
 
 
 NOTE: L'extension de volume iSCSI est prise en charge par `ontap-san`, `ontap-san-economy`, `solidfire-san` Pilotes et requiert Kubernetes 1.16 et version ultérieure.
@@ -90,7 +90,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 [[step-3-define-a-pod-that-attaches-the-pvc]]
 === Étape 3 : définissez un pod qui fixe la demande de volume persistant
 
-Reliez le volume persistant à un pod pour qu'il soit redimensionné. Lors du redimensionnement d'un volume persistant iSCSI, deux scénarios sont possibles :
+Connectez le PVC à un pod. Deux scénarios sont possibles lors de l'extension d'un volume iSCSI :
 
 * Si le volume persistant est connecté à un pod, Trident étend le volume sur le back-end de stockage, analyse à nouveau le périphérique et redimensionne le système de fichiers.
 * Lors d'une tentative de redimensionnement d'un volume persistant non attaché, Trident étend le volume sur le back-end de stockage. Une fois le volume de volume persistant lié à un pod, Trident analyse de nouveau le périphérique et redimensionne le système de fichiers. Kubernetes met ensuite à jour la taille de la demande de volume persistant une fois l'opération d'extension terminée.
@@ -122,10 +122,10 @@ Mounted By:    ubuntu-pod
 ----
 
 
-[[step-4-expand-the-pv]]
-=== Étape 4 : développez le volume persistant
+[[step-4-expand-the-pvc]]
+=== Étape 4 : Développer le PVC
 
-Pour redimensionner la PV créée de 1Gi à 2Gi, modifiez la définition de la demande de volume persistant et mettez à jour la `spec.resources.requests.storage` À 2Gi.
+Pour étendre le PVC de 1Gi à 2Gi, modifiez le PVC et mettez à jour `spec.resources.requests.storage` en `2Gi`.
 
 [listing]
 ----
@@ -187,7 +187,7 @@ tridentctl get volumes -n trident
 [[expand-an-fc-volume]]
 == Développez un volume FC
 
-Vous pouvez étendre un volume persistant FC à l'aide du mécanisme de provisionnement CSI.
+Vous pouvez étendre un FC PersistentVolumeClaim (PVC) en augmentant sa taille de stockage demandée. Kubernetes et le provisionneur CSI étendent alors le volume persistant (PV) lié et son stockage sous-jacent.
 
 
 NOTE: L'extension de volume FC est prise en charge par le `ontap-san` pilote et requiert Kubernetes 1.16 et versions ultérieures.
@@ -258,7 +258,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 [[step-3-define-a-pod-that-attaches-the-pvc]]
 === Étape 3 : définissez un pod qui fixe la demande de volume persistant
 
-Reliez le volume persistant à un pod pour qu'il soit redimensionné. Lors du redimensionnement d'un volume persistant FC, il existe deux scénarios :
+Attachez le PVC à un pod. Deux scénarios sont possibles lors de l'extension d'un volume FC :
 
 * Si le volume persistant est connecté à un pod, Trident étend le volume sur le back-end de stockage, analyse à nouveau le périphérique et redimensionne le système de fichiers.
 * Lors d'une tentative de redimensionnement d'un volume persistant non attaché, Trident étend le volume sur le back-end de stockage. Une fois le volume de volume persistant lié à un pod, Trident analyse de nouveau le périphérique et redimensionne le système de fichiers. Kubernetes met ensuite à jour la taille de la demande de volume persistant une fois l'opération d'extension terminée.
@@ -290,10 +290,10 @@ Mounted By:    ubuntu-pod
 ----
 
 
-[[step-4-expand-the-pv]]
-=== Étape 4 : développez le volume persistant
+[[step-4-expand-the-pvc]]
+=== Étape 4 : Développer le PVC
 
-Pour redimensionner la PV créée de 1Gi à 2Gi, modifiez la définition de la demande de volume persistant et mettez à jour la `spec.resources.requests.storage` À 2Gi.
+Pour étendre le PVC de 1Gi à 2Gi, modifiez le PVC et mettez à jour `spec.resources.requests.storage` en `2Gi`.
 
 [listing]
 ----
@@ -362,7 +362,7 @@ Trident prend en charge l'extension de volume pour les PV NFS provisionnés sur 
 [[step-1-configure-the-storageclass-to-support-volume-expansion]]
 === Étape 1 : configurer la classe de stockage pour prendre en charge l'extension de volume
 
-Pour redimensionner un volume persistant NFS, l'administrateur doit d'abord configurer la classe de stockage afin de permettre l'extension du volume en paramétrant le `allowVolumeExpansion` champ à `true`:
+Pour étendre un PVC NFS, l’administrateur doit d’abord configurer la classe de stockage pour autoriser l’extension de volume en définissant le `allowVolumeExpansion` champ sur `true`:
 
 [listing]
 ----
@@ -418,10 +418,10 @@ pvc-08f3d561-b199-11e9-8d9f-5254004dfdb7   20Mi       RWO            Delete     
 ----
 
 
-[[step-3-expand-the-pv]]
-=== Étape 3 : développez le volume persistant
+[[step-3-expand-the-pvc]]
+=== Étape 3 : Développer le PVC
 
-Pour redimensionner le PV de 20 Mio nouvellement créé à 1 Gio, modifiez le PVC et définissez  `spec.resources.requests.storage` à 1 Gio :
+Pour étendre le PVC nouvellement créé de 20 Mio à 1 Gio, modifiez le PVC et définissez  `spec.resources.requests.storage` sur  `1Gi`:
 
 [listing]
 ----

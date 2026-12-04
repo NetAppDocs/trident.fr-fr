@@ -103,6 +103,9 @@ Le tableau suivant illustre l'état de l'exemple d'espace de noms de destination
 
 |===
 
+NOTE: Vous pouvez utiliser des annotations sur `AppMirrorRelationship` pour contrôler les exclusions ResourceDelete et les métadonnées de namespace restaurées lors des opérations de réplication. Pour plus de détails, consultez link:trident-protect-restore-settings.html#supported-annotations["Annotations prises en charge"].
+
+
 NOTE: Vous pouvez configurer Trident Protect pour geler et dégeler les systèmes de fichiers pendant les opérations de protection des données. link:trident-protect-requirements.html#protecting-data-with-kubevirt-vms["Apprenez-en davantage sur la configuration du gel du système de fichiers avec Trident Protect."].
 
 

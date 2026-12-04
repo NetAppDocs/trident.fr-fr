@@ -171,7 +171,7 @@ Ces paramètres déterminent quels pools de stockage gérés par Trident doivent
 | Attribut | Type | Valeurs | Offre | Demande | Pris en charge par 
 
 
-| support^1^ | chaîne | hdd, hybride, ssd | Le pool contient des supports de ce type ; hybride signifie les deux | Type de support spécifié | ontap-nas, ontap-nas-économie, ontap-nas-flexgroup, ontap-san, solidfire-san 
+| support^1^ | chaîne | hdd, hybride, ssd | Pool annonce ce type de média; `hybrid` indique à la fois HDD et SSD | Type de support facultatif utilisé pour filtrer les pools éligibles | ontap-nas, ontap-nas-économie, ontap-nas-flexgroup, ontap-san, solidfire-san 
 
 
 | Type de provisionnement | chaîne | fin, épais | Le pool prend en charge cette méthode de provisionnement | Méthode de provisionnement spécifiée | thick : tous les systèmes ONTAP ; thin : tous les systèmes ONTAP et solidfire-san 
@@ -196,6 +196,8 @@ ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san, azu
 ^1^ : non pris en charge par les systèmes ONTAP Select
 
 Dans la plupart des cas, les valeurs demandées influencent directement le provisionnement ; par exemple, la demande d'un provisionnement lourd entraîne un volume approvisionné. Un pool de stockage Element utilise ses IOPS minimales et maximales pour définir des valeurs de QoS plutôt que la valeur demandée. Dans ce cas, la valeur demandée est utilisée uniquement pour sélectionner le pool de stockage.
+
+Cet `media` attribut est facultatif, y compris pour les pilotes NAS. S'il est spécifié, il filtre les pools par type de média, en plus des autres attributs requis. Si aucun pool ne correspond à tous les attributs requis, Trident ne peut pas provisionner le volume. Omettez `media` cet attribut, sauf si vous devez filtrer les pools par type de média.
 
 Idéalement, vous pouvez l'utiliser `attributes` modélisez les qualités de stockage dont vous avez besoin pour répondre à vos besoins. Trident détecte et sélectionne automatiquement les pools de stockage qui correspondent à _All_ du `attributes` que vous spécifiez.
 
