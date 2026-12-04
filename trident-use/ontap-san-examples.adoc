@@ -68,7 +68,7 @@ NOTE: Si vous utilisez des identifiants « vsadmin », doit être celui du SVM ;
 | `chapInitiatorSecret` | Secret de l'initiateur CHAP. Requis si `useCHAP=true` | « » 
 
 
-| `labels` | Ensemble d'étiquettes arbitraires au format JSON à appliquer aux volumes | « » 
+| `labels` | Ensemble d'étiquettes arbitraires au format JSON à appliquer aux volumes du système de stockage ONTAP. Il s'agit d'étiquettes de volume de stockage, et non d'étiquettes Kubernetes sur le PersistentVolume (PV). | « » 
 
 
 | `chapTargetInitiatorSecret` | Secret de l'initiateur cible CHAP. Requis si `useCHAP=true` | « » 
@@ -109,17 +109,17 @@ NOTE: Lorsqu'un agrégat est mis à jour dans SVM, il est automatiquement mis à
 
 *Ne pas spécifier pour les systèmes ASA r2*.
 
-*Ne précisez pas quand  `useBalancedPlacement` est défini sur  `true`.*
+*Ne précisez pas quand  `useBalancedPlacement` est défini sur  `"true"`.*
  a| 
 « »
 
 
 
 | `useBalancedPlacement`  a| 
-Déléguer la sélection des agrégats pour les nouveaux volumes à ONTAP [Booléen]. Nécessite ONTAP 9.19.1 ou une version ultérieure et  `useREST` défini sur  `true`. Ne peut pas être combiné avec  `aggregate`.
+Déléguez à ONTAP la sélection des agrégats pour les nouveaux volumes. Définissez la valeur sur la chaîne `"true"` pour activer. Nécessite ONTAP 9.19.1 ou une version ultérieure et `useREST` défini sur `true`. Ne peut pas être combiné avec `aggregate`.
 
 Reportez-vous à link:ontap-balanced-placement.html["Utilisez un placement équilibré avec les backends ONTAP"] pour connaître les exigences et les exemples.
-| `false` 
+| `"false"` 
 
 
 | `limitAggregateUsage` | Echec du provisionnement si l'utilisation est supérieure à ce pourcentage. Si vous utilisez un backend Amazon FSX for NetApp ONTAP, ne spécifiez pas  `limitAggregateUsage`. Les fournies `fsxadmin` et `vsadmin` ne contiennent pas les autorisations requises pour récupérer l'utilisation des agrégats et la limiter à l'aide de Trident. *Ne pas spécifier pour les systèmes ASA r2*. | « » (non appliqué par défaut) 
@@ -435,7 +435,7 @@ managementLIF: 10.0.0.1
 svm: svm_iscsi
 username: vsadmin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .Exemple NVMe/TCP

@@ -37,6 +37,20 @@ parameters:
 allowVolumeExpansion: true
 volumeBindingMode: Immediate
 ----
+Pour les volumes persistants iSCSI sur les nœuds worker RHEL ou RHCOS, ajoutez l’option de montage  `discard` à la StorageClass pour activer la récupération d’espace en ligne :
+
+[source, yaml]
+----
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: ontap-san-discard
+provisioner: csi.trident.netapp.io
+mountOptions:
+  - discard
+parameters:
+  backendType: "ontap-san"
+----
 Reportez-vous link:../trident-reference/objects.html["Kubernetes et objets Trident"]à pour plus de détails sur l'interaction des classes de stockage avec les `PersistentVolumeClaim` paramètres et pour le contrôle de la manière dont Trident provisionne les volumes.
 
 

@@ -57,7 +57,7 @@ La valeur par défaut de `useBalancedPlacement` dépend du système de stockage�
 | ONTAP unifié (AFF, FAS, ASA) | `false` | Trident sélectionne les agrégats, sauf si vous activez le placement équilibré. 
 
 
-| NetApp AFX (ONTAP 9.19.1 ou version ultérieure) | `true` | Un placement équilibré est requis. Le paramétrage  `useBalancedPlacement` sur  `false` entraîne l’échec de la validation côté serveur. 
+| NetApp AFX (ONTAP 9.19.1 ou version ultérieure) | `true` | Un placement équilibré est requis. Le paramétrage  `useBalancedPlacement` sur  `"false"` entraîne l’échec de la validation côté serveur. 
 
 
 | NetApp AFX (antérieur à ONTAP 9.19.1) | `false` | Le placement équilibré n'est pas disponible. 
@@ -72,7 +72,7 @@ La valeur par défaut de `useBalancedPlacement` dépend du système de stockage�
 | Paramètre | Description | Valeur par défaut 
 
 
-| `useBalancedPlacement` | Délègue la sélection agrégée des nouveaux volumes à ONTAP. Définissez cette option à la racine de la configuration du backend ou sur des pools virtuels individuels. | `false`; `true` pour AFX sur ONTAP 9.19.1 ou version ultérieure 
+| `useBalancedPlacement` | Délègue la sélection de l’agrégat pour les nouveaux volumes à ONTAP. Définissez cette option sur la chaîne `"true"` à la racine de la configuration du backend ou sur des pools virtuels individuels. | `"false"`; `"true"` pour AFX sur ONTAP 9.19.1 ou version ultérieure 
 |===
 
 
@@ -105,7 +105,7 @@ dataLIF: 10.0.0.2
 svm: trident_svm
 username: cluster-admin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 L'exemple suivant permet un placement équilibré grâce à `TridentBackendConfig` :
 
@@ -121,7 +121,7 @@ spec:
   backendName: nas-balanced-placement
   managementLIF: 10.0.0.1
   svm: trident_svm
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
   credentials:
     name: backend-tbc-ontap-nas-secret
 ----
@@ -140,7 +140,7 @@ password: <password>
 storage:
 - labels:
     performance: gold
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
 - labels:
     performance: bronze
 ----
@@ -156,14 +156,14 @@ La création ou la mise à jour du backend échoue dans les cas suivants :
 | Configuration | Résultat 
 
 
-| `useBalancedPlacement: true` sur ONTAP antérieur à la version 9.19.1 | La validation a échoué. Mettez à niveau vers ONTAP 9.19.1 ou une version ultérieure. 
+| `useBalancedPlacement: "true"` sur ONTAP antérieur à la version 9.19.1 | La validation a échoué. Mettez à niveau vers ONTAP 9.19.1 ou une version ultérieure. 
 
 
-| `useBalancedPlacement: true` sur un backend utilisant ZAPI | La validation a échoué. Configurez le backend pour utiliser REST. 
+| `useBalancedPlacement: "true"` sur un backend utilisant ZAPI | La validation a échoué. Configurez le backend pour utiliser REST. 
 
 
-| `useBalancedPlacement: true` combinés à des agrégats spécifiques | La validation a échoué. Supprimez la configuration de l'agrégat ou désactivez le placement équilibré. 
+| `useBalancedPlacement: "true"` combinés à des agrégats spécifiques | La validation a échoué. Supprimez la configuration de l'agrégat ou désactivez le placement équilibré. 
 
 
-| `useBalancedPlacement: false` sur AFX avec ONTAP 9.19.1 ou version ultérieure | La validation a échoué. Un placement équilibré est requis pour AFX sur ONTAP 9.19.1 ou version ultérieure. 
+| `useBalancedPlacement: "false"` sur AFX avec ONTAP 9.19.1 ou version ultérieure | La validation a échoué. Un placement équilibré est requis pour AFX sur ONTAP 9.19.1 ou version ultérieure. 
 |===

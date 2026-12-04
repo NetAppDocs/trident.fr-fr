@@ -55,6 +55,8 @@ Les pilotes suivants prennent en charge la mise à l'échelle du contrôleur à 
 * `solidfire-san`
 
 
+La prise en charge de la concurrence pour `ontap-nas-economy` et `ontap-san-economy` a été introduite en tant qu’aperçu technique dans Trident 26.02 et est devenue généralement disponible dans Trident 26.06. Dans Trident 26.10, les deux pilotes prennent en charge la concurrence en disponibilité générale. Activez-la à l’aide de l’option globale `enableConcurrency` décrite dans <<enable-controller-scalability,Activer la scalabilité du contrôleur>>; il n’existe pas de paramètre distinct pour chaque pilote.
+
 [NOTE]
 ====
 Les `google-cloud-netapp-volumes` et `google-cloud-netapp-volumes-san` pilotes sont différents. Trident prend uniquement en charge `google-cloud-netapp-volumes`. N'utilisez pas `google-cloud-netapp-volumes-san` dans les configurations ou exemples de backend.
