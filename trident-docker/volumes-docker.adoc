@@ -4,7 +4,7 @@ permalink: trident-docker/volumes-docker.html
 keywords: create volumes, Trident, trident for docker, docker, docker volume 
 summary: 'Pour créer des volumes, utilisez les commandes standard `docker volume` avec le nom de pilote Trident spécifié si nécessaire.' 
 ---
-= Utilisation de volumes
+= Trident pour Docker : Travailler avec les volumes
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

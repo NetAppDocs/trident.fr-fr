@@ -1330,7 +1330,7 @@ IMPORTANT: Kubernetes 1.27 est désormais pris en charge dans Trident. Mise à n
 .Trident
 * Ajout de la prise en charge des volumes SMB avec Amazon FSX for NetApp ONTAP au pilote de stockage ONTAP-nas.
 * Ajout de la prise en charge des autorisations NTFS lors de l'utilisation de volumes SMB.
-* Ajout de la prise en charge des pools de stockage pour les volumes GCP avec le niveau de service CVS.
+* Ajout de la prise en charge des pools de stockage pour les volumes Google Cloud avec différents niveaux de service.
 * Ajout de la prise en charge de l'utilisation facultative de flexgroupAgrégateList lors de la création de FlexGroups avec le pilote de stockage ontap-nas-flexgroup.
 * Meilleures performances du pilote de stockage économique ONTAP-nas lors de la gestion de plusieurs volumes FlexVol
 * Mises à jour des donnéesLIF activées pour tous les pilotes de stockage NAS de ONTAP.
@@ -1449,7 +1449,7 @@ Utilisation d'une configuration sans chemins d'accès multiples ou de l'utilisat
 [[removals]]
 === Suppressions
 
-* Le pilote CVS AWS (obsolète depuis 22.04) a été supprimé.
+* L'ancien pilote de volume cloud AWS (obsolète depuis la version 22.04) a été supprimé.
 * Kubernetes
 +
 ** Suppression des capacités SYS_ADMIN inutiles des modules de nœud.
@@ -1577,7 +1577,7 @@ WARNING: La version v21.10.0 présente un problème qui peut placer le contrôle
 [[fixes]]
 === Correctifs
 
-* Condition de race potentielle fixe lors de l'importation d'un volume sur un back-end Cloud CVS GCP, entraînant l'échec de l'importation.
+* Correction d'une condition de concurrence potentielle pouvant entraîner l'échec de l'importation de volumes sur un backend de stockage Google Cloud.
 * Résolution d'un problème de mise en service du contrôleur Trident dans un état CashLoopBackOff lorsqu'un nœud est retiré, puis réintégré au cluster Kubernetes (problème GitHub 669).
 * Problème résolu : les SVM n'ont plus été découverts si aucun nom de SVM n'a été spécifié (problème GitHub 612).
 
@@ -1613,8 +1613,8 @@ WARNING: La version v21.10.0 présente un problème qui peut placer le contrôle
 [[enhancements]]
 === Améliorations
 
-* Prise en charge ajoutée de `unixPermissions` Option pour les volumes de performance GCP-CVS.
-* Ajout de la prise en charge des volumes CVS optimisés pour l'évolutivité dans GCP dans la plage de 600 Gio à 1 Tio.
+* Ajout de la prise en charge de l’ `unixPermissions`option pour les volumes de niveau de service Performance dans Google Cloud.
+* Ajout de la prise en charge des volumes optimisés pour la montée en charge sur Google Cloud dans la plage de 600 Gio à 1 Tio.
 * Améliorations liées à Kubernetes :
 +
 ** Prise en charge ajoutée de Kubernetes 1.22.

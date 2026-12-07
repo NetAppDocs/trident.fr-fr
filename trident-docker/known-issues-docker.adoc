@@ -4,7 +4,7 @@ permalink: trident-docker/known-issues-docker.html
 keywords: known issues, trident, trident for docker, docker 
 summary: 'Recherchez des informations sur les problèmes connus lors de l"utilisation de Trident avec Docker.' 
 ---
-= Problèmes et limites connus
+= Trident pour Docker : Problèmes connus et limitations
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

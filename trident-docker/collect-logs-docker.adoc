@@ -4,7 +4,7 @@ permalink: trident-docker/collect-logs-docker.html
 keywords: deploy, Trident, trident for docker, docker, logs, binary, managed plugin 
 summary: 'Vous pouvez recueillir des journaux pour obtenir de l"aide en matière de dépannage. La méthode que vous utilisez pour collecter les journaux varie en fonction de l"exécution du plug-in Docker.' 
 ---
-= Collecte des journaux
+= Trident pour Docker : Collecte des journaux
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

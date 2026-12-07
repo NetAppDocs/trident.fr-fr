@@ -457,7 +457,6 @@
   <block id="fe6b4529e706ebc0f7e3668d3230d029" category="paragraph"><block ref="e10704aaf501d617a85e30884eb05c0b" prefix="" category="inline-code"></block></block>
   <block id="3d924bd43304301ed127cbbd303a4fa6" category="paragraph">Cela signifie que le plug-in n'a pas démarré. Heureusement, le plug-in a été conçu avec une fonctionnalité de journalisation complète qui devrait vous aider à diagnostiquer la plupart des problèmes que vous êtes susceptible de venir.</block>
   <block id="79c820c2d64495c47651e58e73f97294" category="list-text">En cas de problème de montage d'un PV sur un conteneur, vérifiez que<block ref="7a31649dd02ecf0349542b72f9d5ef54" prefix=" " category="inline-code"></block> est installé et en cours d'exécution. Utilisez le gestionnaire de packages requis pour le système d'exploitation hôte et vérifiez si<block ref="7a31649dd02ecf0349542b72f9d5ef54" prefix=" " category="inline-code"></block> est en cours d'exécution. Vous pouvez vérifier l'état du service rpcbind en exécutant un<block ref="461bc51ac38341d1d2fdae2e84bc6e47" prefix=" " category="inline-code"></block> ou son équivalent.</block>
-  <block id="3a3b7ac2e39541ea05707ccd6eb054d4" category="doc">Problèmes et limites connus</block>
   <block id="8bb35988eac5a841d2af092365f1aa42" category="section-title">La mise à niveau de Trident Docker Volume Plug-in vers la version 20.10 et ultérieure à partir des versions plus anciennes entraîne un échec de mise à niveau, sans erreur de fichier ou de répertoire de ce type.</block>
   <block id="7aebfa1e2291377e040de92d7f7f335f" category="list-title">Solution de contournement</block>
   <block id="f49f11bc5398ac13e500d16eac424e77" category="list-text">Désactivez le plug-in.</block>
@@ -571,7 +570,6 @@
   <block id="0b4fe975279063a2d1790cd061a8b8d1" category="list-text">**Kubernetes:** mise à jour du nombre minimum de Kubernetes pris en charge vers 1.19.</block>
   <block id="108e9d089b04380952a04c1021cdad80" category="list-text">La configuration backend n'autorise plus plusieurs types d'authentification dans la configuration unique.</block>
   <block id="3f39a3207529d5f8129199a33e60ef87" category="section-title">Suppressions</block>
-  <block id="de278730ee66ed696db3f71d20aa30a5" category="list-text">Le pilote CVS AWS (obsolète depuis 22.04) a été supprimé.</block>
   <block id="30136395f01879792198317c11831ea4" category="list-text">Kubernetes</block>
   <block id="16cbbf51150ac75556b3850ff4a5a013" category="list-text">Suppression des capacités SYS_ADMIN inutiles des modules de nœud.</block>
   <block id="9f0be62f4bbebd42af8782e0151af649" category="list-text">Réduit la préparation des nœuds afin de simplifier les informations sur l'hôte et la détection des services actifs pour obtenir la confirmation de la disponibilité des services NFS/iSCSI sur les nœuds workers.</block>
@@ -619,7 +617,6 @@
   <block id="de6284c149d2e011da3909f1ef2af627" category="paragraph">L'interface REST de Trident peut écouter et servir uniquement aux adresses 127.0.0.1 ou [::1]</block>
   <block id="58a2e8c17107cc1ca9cb1317cd0c1ee9" category="section-title">Changements en 21.10.1</block>
   <block id="cdb544a92bee555749f43046d53ef34e" category="admonition">La version v21.10.0 présente un problème qui peut placer le contrôleur Trident dans un état CrashLoopBackOff lorsqu'un nœud est supprimé, puis réintégré au cluster Kubernetes. Ce problème a été résolu dans la version 1.210.1 (édition GitHub 669).</block>
-  <block id="cd1bf2431d703fd3c62a278b9c812d56" category="list-text">Condition de race potentielle fixe lors de l'importation d'un volume sur un back-end Cloud CVS GCP, entraînant l'échec de l'importation.</block>
   <block id="8e1e1dad95de3dc781f25f58483acdf3" category="list-text">Résolution d'un problème de mise en service du contrôleur Trident dans un état CashLoopBackOff lorsqu'un nœud est retiré, puis réintégré au cluster Kubernetes (problème GitHub 669).</block>
   <block id="d7c32cb5ff2be4aaff3a8eaea9d18e0d" category="list-text">Problème résolu : les SVM n'ont plus été découverts si aucun nom de SVM n'a été spécifié (problème GitHub 612).</block>
   <block id="43e92857220d1a7ea1da88250ea5e2e3" category="section-title">Changements en 21.10.0</block>
@@ -632,8 +629,6 @@
   <block id="169c3be63dd22b315ed7884e246338de" category="list-text">Résolution du problème d'installation YAML personnalisé avec une image différente (problème GitHub 613).</block>
   <block id="1077a1a91a96498c2f56bc630e632eee" category="list-text">Calcul de la taille de snapshot fixe (problème GitHub 611).</block>
   <block id="27b76ffa775f907a1fd51f21a669551b" category="list-text">A corrigé l'opérateur Trident pour arrêter la réconciliation si le serveur d'API Kubernetes est inaccessible (problème GitHub 599).</block>
-  <block id="1f9e922b6eff6cb06fca1ed9137eed38" category="list-text">Prise en charge ajoutée de<block ref="c005e78d4bd808038335c32dd84cf7da" prefix=" " category="inline-code"></block> Option pour les volumes de performance GCP-CVS.</block>
-  <block id="294b850a76a040c20913e76c2fe6589a" category="list-text">Ajout de la prise en charge des volumes CVS optimisés pour l'évolutivité dans GCP dans la plage de 600 Gio à 1 Tio.</block>
   <block id="0333eb54465646b87754facff75fdb5f" category="list-text">Améliorations liées à Kubernetes :</block>
   <block id="c32aa411caa1ffd0e30a271f5be834d9" category="list-text">Prise en charge ajoutée de Kubernetes 1.22.</block>
   <block id="fa1fd8841173fa7ccde5059fb7c2f903" category="list-text">Compatibilité de l'opérateur Trident et du tableau Helm avec Kubernetes 1.22 (problème GitHub 628).</block>
@@ -1084,7 +1079,6 @@
   <block id="dbcf7f603282c175a634104f7dbd55f2" category="paragraph">Dans les rares cas où l'installation échoue après le<block ref="0b79951d94d2a7fc1f7ba55091959bda" prefix=" " category="inline-code"></block> l'objet est créé, commencez par essayer <block ref="3bd802fb95da78515b3c3d98916ee73c" category="inline-link-macro-rx"></block> puis réinstaller.</block>
   <block id="c4af59b1638f70f51816423f72df4dba" category="paragraph">Si cela ne fonctionne pas, supprimez manuellement le<block ref="0b79951d94d2a7fc1f7ba55091959bda" prefix=" " category="inline-code"></block> objet.</block>
   <block id="5ee08ab883e000ce6b739dbb0b6ff376" category="summary">En savoir plus sur les composants du système Kubernetes.</block>
-  <block id="607ae6360b32f1bd6e559e915d414fab" category="doc">Concepts relatifs à Kubernetes</block>
   <block id="d60f0fff1c23a02458849862f593357e" category="inline-link">Système Kubernetes</block>
   <block id="a7018a5fd7b610274c7786aa5402e64d" category="paragraph">En savoir plus sur les parties du<block ref="f01a74527fa0343e793eb393c9d4809a" category="inline-link-rx"></block>.</block>
   <block id="7d4fab76513c90b603a722620cde60fe" category="doc">Options de ligne de commande</block>
@@ -1754,7 +1748,6 @@
   <block id="80a9d5ab26eec41d6d6967415e991c91" category="list-text">Ajout de la prise en charge de l'extension des volumes chiffrés LUKS.</block>
   <block id="1e209dc1ac5964d0a9b1f9c2e9f2fc83" category="list-text">Kubernetes : ajout de la prise en charge de la rotation des identifiants pour les volumes chiffrés LUKS.</block>
   <block id="8ce5e316405255bac435287fc5b61f0e" category="list-text">Ajout de la prise en charge des autorisations NTFS lors de l'utilisation de volumes SMB.</block>
-  <block id="e67f9f12d1f7c510d94da478c87b7d19" category="list-text">Ajout de la prise en charge des pools de stockage pour les volumes GCP avec le niveau de service CVS.</block>
   <block id="493569102442ea9186ac1061bb527388" category="list-text">Ajout de la prise en charge de l'utilisation facultative de flexgroupAgrégateList lors de la création de FlexGroups avec le pilote de stockage ontap-nas-flexgroup.</block>
   <block id="c26c6c796afe3b5c10e0c830715daf3a" category="list-text">Mises à jour des donnéesLIF activées pour tous les pilotes de stockage NAS de ONTAP.</block>
   <block id="56f71deb4744b8ffc7a92bde36d3f4d4" category="list-text">Mise à jour de la convention de nommage Trident Deployment and DemonSet afin de refléter le système d'exploitation du nœud hôte.</block>
@@ -2383,7 +2376,6 @@ PME</block>
   <block id="302e5f91d375f03821f8fd6340563539" category="list-text">Résolution du problème d'échec du clonage d'un volume avec plusieurs règles d'exportation par le pilote Azure NetApp Files.</block>
   <block id="1d61f4e1411b6940bc918fb56346f64d" category="list-text">Correction du pilote Azure NetApp Files pour permettre la duplication des noms de ressources et limiter les opérations à un seul emplacement.</block>
   <block id="409ee85d2342bf416b29a45a7b9c4e59" category="list-text">Ajout de la prise en charge de l'option 'unixPermissionss' aux volumes Azure NetApp Files. (<block ref="b2ee1a79cce917ad1d60b3bec442914a" category="inline-link-macro-rx"></block>)</block>
-  <block id="9f65455ce006fe56e7588e4e14f1edb8" category="paragraph">Il est possible de concevoir des pools virtuels pour émuler des classes de service. Grâce à l'implémentation du pool virtuel pour Cloud volumes Service pour Azure NetApp Files, examinons comment nous pouvons configurer différentes classes de service. Configurer le back-end Azure NetApp Files avec plusieurs étiquettes représentant différents niveaux de performances. Réglez<block ref="28277e44c5db61612accdf326d137e96" prefix=" " category="inline-code"></block> aspect au niveau de performance approprié et ajouter d'autres aspects requis sous chaque étiquette. Créez désormais différentes classes de stockage Kubernetes qui seraient mappées sur différents pools virtuels. À l'aide du<block ref="bed471c4a88e25ac9a7e4a7b980700a8" prefix=" " category="inline-code"></block> Chaque classe de stockage indique quels pools virtuels peuvent être utilisés pour héberger un volume.</block>
   <block id="42f3b65b98b18c792b7b5534e40d2646" category="section-title">Détails du pilote FSX pour ONTAP</block>
   <block id="629ac35dda697ad18f8fef7094213871" category="list-text">Si vous souhaitez effectuer une mise à niveau vers une version antérieure de Trident, exécutez d'abord le<block ref="ac8650577d1b744589a6a11b60ac38c7" prefix=" " category="inline-code"></block> Commande de suppression de Trident. Télécharger le fichier désiré<block ref="f3d78353f8dac3e49bbefeb5f6a2383b" category="inline-link-rx"></block> et installer à l'aide de<block ref="430bf77bee6c59d385d4194f84c21b16" prefix=" " category="inline-code"></block> commande.</block>
   <block id="4f5dbc74e3448e08fe0e7bfd62876fc8" category="open-title">Opérateur Trident</block>
@@ -7998,4 +7990,18 @@ Vous pouvez spécifier des groupes de règles de QoS dans le back-end ou dans un
   <block id="eaae9d7fbb5cf5596f8f4c6888d4107b" category="paragraph">Pour étendre le PVC nouvellement créé de 20 Mio à 1 Gio, modifiez le PVC et définissez <block ref="02b011e6fe36e26e5f7365ba08bf5a48" prefix=" " category="inline-code"></block> sur <block ref="a8b5be68fb4198e14dac774ac7a15245" prefix=" " category="inline-code"></block>:</block>
   <block id="84fdaed8acf710e65d17ed9222d1cd23" category="admonition">Pour obtenir de l’aide concernant Trident, créez un bundle de support en exécutant <block ref="1d41e2024c69110ad6054ffc785ca8e0" prefix=" " category="inline-code"></block>. Joignez le bundle à votre dossier de support ou fournissez-le à votre représentant du support NetApp. Pour ouvrir un dossier, contactez <block ref="2e71e7d789b531664ff64122fb0c323d" category="inline-link-macro-rx"></block>.</block>
   <block id="19e01c608dc83c4f2383225028d58d5a" category="paragraph">Pour supprimer complètement Trident et ses CRDs après une installation Helm :</block>
+  <block id="cc96840dfe950e7ef1b52b17a48baf32" category="doc">Trident pour Docker : Collecte des journaux</block>
+  <block id="0e44d5d539fb2242a9b7a56a1f1f25f7" category="doc">Trident pour Docker : Problèmes connus et limitations</block>
+  <block id="eb3bc200466be0f97a892f723cab38d4" category="doc">Prérequis pour le déploiement de Trident pour Docker</block>
+  <block id="70d647785637d5dc21d0e8810c99dc39" category="doc">Trident pour Docker : options de configuration du stockage</block>
+  <block id="f3e27f58e5295f365ec1424bcb02d835" category="doc">Trident pour Docker : options de volume spécifiques au pilote</block>
+  <block id="89abca78787157d4829fa1d30ec6e36f" category="doc">Trident pour Docker : Travailler avec les volumes</block>
+  <block id="68d3b22dd51a9fe57a6831c9334da34a" category="paragraph">Il est possible de concevoir des pools virtuels pour émuler des classes de service. Pour créer différentes classes de service avec Azure NetApp Files, configurez le backend avec plusieurs étiquettes représentant différents niveaux de performance. Définissez l<block ref="28277e44c5db61612accdf326d137e96" prefix=" " category="inline-code"></block> aspect sur le niveau de performance approprié et ajoutez tous les autres aspects requis à chaque étiquette. Créez ensuite des Kubernetes StorageClasses qui correspondent aux pools virtuels. Utilisez le<block ref="bed471c4a88e25ac9a7e4a7b980700a8" prefix=" " category="inline-code"></block> champ pour spécifier quels pools virtuels peuvent héberger un volume.</block>
+  <block id="7b584790d6823b5f215b483cba85f4d8" category="doc">Concepts Kubernetes de Trident</block>
+  <block id="606d97cf751af164cfae70d82db71f00" category="doc">Options de ligne de commande de Trident</block>
+  <block id="f101109cf3dd9bd34d80873dcd5fcac4" category="list-text">Ajout de la prise en charge des pools de stockage pour les volumes Google Cloud avec différents niveaux de service.</block>
+  <block id="7fbd61ff0dc5b023595dc8a4d2ef7436" category="list-text">L'ancien pilote de volume cloud AWS (obsolète depuis la version 22.04) a été supprimé.</block>
+  <block id="5b3fb0e0d0212be4b296a8f6cfdad2f1" category="list-text">Correction d'une condition de concurrence potentielle pouvant entraîner l'échec de l'importation de volumes sur un backend de stockage Google Cloud.</block>
+  <block id="73b6612465559f0876c62fb15153f7d2" category="list-text">Ajout de la prise en charge de l’<block ref="c005e78d4bd808038335c32dd84cf7da" prefix=" " category="inline-code"></block>option pour les volumes de niveau de service Performance dans Google Cloud.</block>
+  <block id="9b088daa842268b5f75bc5ec5bfae827" category="list-text">Ajout de la prise en charge des volumes optimisés pour la montée en charge sur Google Cloud dans la plage de 600 Gio à 1 Tio.</block>
 </blocks>

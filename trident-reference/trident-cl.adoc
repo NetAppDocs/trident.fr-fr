@@ -4,7 +4,7 @@ permalink: trident-reference/trident-cl.html
 keywords: command-line, options, logging, kubernetes, docker, ports 
 summary: 'Trident expose plusieurs options de ligne de commande pour l"orchestrateur Trident et communique sur certains ports.' 
 ---
-= Options de ligne de commande
+= Options de ligne de commande de Trident
 :hardbreaks:
 :allow-uri-read: 
 :icons: font
